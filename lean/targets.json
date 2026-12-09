@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175404-1C1D-SchnellKetzmerickEckardtTwoBathBoseSelection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a mode count $m\\in\\mathbb N$, write $I_m=\\{i\\in\\mathbb N\\mid i<m\\}$ and $X_m=(\\mathbb R^{I_m})^3$. Take energies $\\varepsilon\\in\\mathbb R^{I_m}$ and coordinatewise positive coupling parameters $F,G\\in\\mathbb R^{I_m}$. Put\n$$\nf_i=\\frac{F_i}{\\sum_{j\\in I_m}F_j},\\qquad g_i=\\frac{G_i}{\\sum_{j\\in I_m}G_j}.\n$$\nFor a real exponent $d>0$, let $J_d(0)=0$ and $J_d(x)=x|x|^{d-1}$ for $x\\ne 0$. Use opposite spectra $J_d$ and $-J_d$ for the two baths, so that the rate-asymmetry matrix is\n$$\nA_{ij}=J_d(\\varepsilon_j-\\varepsilon_i)(f_if_j-g_ig_j).\n$$\nA set $S\\subseteq I_m$ is Bose-selected if there is a vector $w\\in\\mathbb R^{I_m}$ satisfying the following for every $i\\in I_m$.\n$$\n\\begin{aligned}\ni\\in S &\\implies w_i>0,\\quad (Aw)_i=0,\\\\\ni\\notin S &\\implies w_i=0,\\quad (Aw)_i<0.\n\\end{aligned}\n$$\nLet $V_{d,m}\\subseteq X_m$ consist of the triples $(\\varepsilon,F,G)$ with positive coupling coordinates for which a Bose-selected set $S$ with $|S|\\ge 4$ exists. Does $V_{d,m}$ have empty interior in $X_m$ for every $d>0$ and every $m\\in\\mathbb N$?",
+          "title": "Schnell–Ketzmerick–Eckardt’s generic three-mode Bose-selection bound for two power-law baths",
+          "value": "The question asks whether the number of selected modes can exceed three on an open set of two-bath parameters. Such an open set would show that exceeding the Ohmic bound can persist under small changes in both the energies and the coupling weights."
+        },
+        "zh": {
+          "statement": "给定模式数 $m\\in\\mathbb N$，记 $I_m=\\{i\\in\\mathbb N\\mid i<m\\}$，$X_m=(\\mathbb R^{I_m})^3$。取能量向量 $\\varepsilon\\in\\mathbb R^{I_m}$ 和各坐标均严格为正的耦合参数 $F,G\\in\\mathbb R^{I_m}$，令\n$$\nf_i=\\frac{F_i}{\\sum_{j\\in I_m}F_j},\\qquad g_i=\\frac{G_i}{\\sum_{j\\in I_m}G_j}.\n$$\n对实数指数 $d>0$，令 $J_d(0)=0$，且当 $x\\ne 0$ 时令 $J_d(x)=x|x|^{d-1}$。两个热浴分别取互为相反数的谱函数 $J_d$ 与 $-J_d$，跃迁速率的不对称矩阵为\n$$\nA_{ij}=J_d(\\varepsilon_j-\\varepsilon_i)(f_if_j-g_ig_j).\n$$\n若存在向量 $w\\in\\mathbb R^{I_m}$ 对每个 $i\\in I_m$ 都满足下列条件，则称 $S\\subseteq I_m$ 为玻色选模集合。\n$$\n\\begin{aligned}\ni\\in S &\\implies w_i>0,\\quad (Aw)_i=0,\\\\\ni\\notin S &\\implies w_i=0,\\quad (Aw)_i<0.\n\\end{aligned}\n$$\n令 $V_{d,m}\\subseteq X_m$ 由所有耦合坐标为正且存在玻色选模集合 $S$ 满足 $|S|\\ge 4$ 的三元组 $(\\varepsilon,F,G)$ 组成。对每个 $d>0$ 和每个 $m\\in\\mathbb N$，$V_{d,m}$ 在 $X_m$ 中的内部是否都为空？",
+          "title": "Schnell–Ketzmerick–Eckardt 的双热浴玻色选模问题（幂律谱下通常至多选中三个模式）",
+          "value": "本题问在双热浴模型中，选中模式数超过三个的现象能否出现在一整个参数开集上。这样的开集意味着，能量与耦合权重发生小幅变化时，超过欧姆情形上界的现象仍可持续。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexander Schnell",
+          "Roland Ketzmerick",
+          "André Eckardt"
+        ],
+        "locator": "§V, printed and PDF p. 11, the paragraph beginning “We expect that there is a generalization” and Eq. (55). The preceding genericity discussion concerns linear independence of the four vectors in Eq. (52). The target takes the generic two-bath reading for positive real exponents, using Eqs. (49)–(50) on p. 10 and Eq. (11) on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Schnell, Ketzmerick, and Eckardt give the Ohmic product-coupling argument and report numerical observations for power-law spectra. TrureTuring issue #25984 records the generic two-bath formulation. The fixed Lean declaration BoseSelectionCubicTwoBathRefutation.result refutes it using a nonempty open set of five-mode systems with five selected modes and cubic spectra.",
+        "revision": "b0507543f8a56d61f969b87c5727ecab159a5423",
+        "sha256": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973"
+      },
+      "state": "preparing",
+      "target_digest": "ea4eb4e8f0e75cce7132b6f408c5a1a5d6137fc5b63359199878406fc4993b35"
+    }
+  }
 }
