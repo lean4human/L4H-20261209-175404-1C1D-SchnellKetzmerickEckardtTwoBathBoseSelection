@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the index set is empty and the cardinality witness in the violating predicate is impossible.",
+      "clause": "ambient-parameters",
+      "conclusion": "The ambient space of the interior operation has the energy vector and both raw coupling vectors as independent coordinates.",
+      "definitions": "Fin m is the index set I_m and the right-associated Lean product models the three real coordinate factors of X_m.",
+      "dependencies": "Mathlib supplies the topology on the real numbers, finite function spaces, and products used by the interior operator.",
+      "hypotheses": "The ambient topology is the usual real product topology and the energy vector has arbitrary real coordinates.",
+      "nonvacuity": "For every m at least one, real energies and two all-one raw coupling vectors give points in the positive parameter domain.",
+      "quantifiers": "For each natural mode count m, the parameter triple ranges over all three finite real coordinate spaces of that size.",
+      "scope_and_credit": "Section V uses a finite number M of states. Issue #25984 fixes the ambient product description for its generic two-bath reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or negative coupling entries are excluded from the violating set. The energy coordinates may coincide or be negative.",
+      "clause": "positive-couplings",
+      "conclusion": "The componentwise inequalities implement the frozen strictly positive coupling domain and make both sums positive when a mode exists.",
+      "definitions": "For a Lean triple p, p.1 is the energy vector, p.2.1 is the first coupling, and p.2.2 is the second coupling.",
+      "dependencies": "The normalizations use finite sums of these couplings, which have positive denominators at every nonempty index set.",
+      "hypotheses": "Both raw coupling vectors must be coordinatewise strictly positive for a triple to belong to the violating set.",
+      "nonvacuity": "Constant positive weights give admissible couplings for every positive mode count, independently of the choice of energies.",
+      "quantifiers": "The two positivity statements each quantify over every mode in Fin m and apply to their own coupling vector.",
+      "scope_and_credit": "The registration follows §V, p. 10, where the positivity of the projector weights is invoked in the discussion following Eq. (53).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero mode count no weight is evaluated. At one mode each normalized weight is one for positive coupling.",
+      "clause": "projector-weights",
+      "conclusion": "The normalized vectors have positive entries summing to one and are squared moduli of the coordinates of unit projector vectors.",
+      "definitions": "BoseSelectionTwoBath.normalize is F i divided by the sum of F over Fin m. The same definition is used with G in the second bath.",
+      "dependencies": "Equation (49) defines the two projectors. The text following Eq. (50) identifies f_i and g_i as the respective squared moduli.",
+      "hypotheses": "Coordinatewise positivity at positive mode count makes the sums strictly positive, so division uses ordinary real ratios.",
+      "nonvacuity": "For any positive simplex vector, use that vector as the raw coupling and take componentwise square roots for a unit projector vector.",
+      "quantifiers": "Each normalization uses the sum of all entries in its own vector, and the formula gives one weight for each mode.",
+      "scope_and_credit": "Normalization by the raw sums parametrizes the positive projector weights used by Schnell, Ketzmerick and Eckardt in §V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal energies use the zero branch, including for exponents between zero and one. The linear and cubic exponents are both admitted.",
+      "clause": "odd-power-law",
+      "conclusion": "The Lean case split preserves oddness and fixes the coincident-energy value in the normalized spectrum of Eq. (55).",
+      "definitions": "At zero the spectrum is zero. At a nonzero real argument, x times the real power of its absolute value equals sign(x) times |x|^d.",
+      "dependencies": "The exponent in Target is real, the absolute value has real type, and Eq. (55) permits noninteger powers of the absolute value.",
+      "hypotheses": "The exponent is positive, and the alternate formula using exponent d minus one is restricted to nonzero arguments.",
+      "nonvacuity": "The admissible real exponent domain includes d=1, d=3 and strictly positive noninteger exponents.",
+      "quantifiers": "The spectrum is defined at every real argument and the final proposition quantifies over every positive real exponent.",
+      "scope_and_credit": "The paper gives the proportional odd power-law family in §V, p. 11, Eq. (55). Issue #25984 fixes this positive-exponent parametrization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal and any edge between degenerate energies have zero spectral factor. The matrix acts on the full mode set.",
+      "clause": "opposite-bath-matrix",
+      "conclusion": "The Lean function produces Eq. (50) up to a positive scalar, with the original order of the two indices and product terms.",
+      "definitions": "The spectrum is evaluated at ε_j minus ε_i and multiplies the difference of matching normalized rank-one weights f_i f_j and g_i g_j.",
+      "dependencies": "The entry uses the normalized weights of Eq. (49), the opposite spectra after Eq. (50), and the odd profile of Eq. (55).",
+      "hypotheses": "The opposite spectra of the two baths give the subtraction in the matrix and the common prefactor from Eq. (50) is positive.",
+      "nonvacuity": "The matrix need not vanish when the energies differ and the positive normalized coupling profiles differ in their pairwise products.",
+      "quantifiers": "The entry is defined for every ordered pair i,j of modes and every energy and coupling triple of the given size.",
+      "scope_and_credit": "The rate-asymmetry formula and opposite-spectrum condition are from §V, p. 10. The frozen target formalizes the resulting selection problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full selected set the nonmember implications are vacuous, while every selected coordinate still needs positivity and a zero matrix product.",
+      "clause": "selection-criterion",
+      "conclusion": "The conjunction gives both membership branches of Eq. (11) with the same strict signs and equalities as the frozen display.",
+      "definitions": "The occupation vector w denotes η of Eq. (11) and the matrix-vector product a *ᵥ w denotes the paper’s μ.",
+      "dependencies": "The matrix enters the criterion through Matrix.mulVec, so the paper’s μ=Aη has the same orientation as the Lean product.",
+      "hypotheses": "Membership requires strictly positive w_i and zero (Aw)_i. Nonmembership requires zero w_i and strictly negative (Aw)_i.",
+      "nonvacuity": "A witness with at least four selected modes has positive total occupation and can be rescaled to unit total occupation.",
+      "quantifiers": "A proposed selected Finset has an existential real occupation vector, and its two implications are required for every index.",
+      "scope_and_credit": "Section II, p. 3, Eq. (11) supplies the leading-occupation criterion. The source calls the positive coordinates the selected states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size threshold ensures a positive sum when a normalized witness is needed. The empty-index case has no violation witness.",
+      "clause": "scaling-and-occupation",
+      "conclusion": "Positive matrix scaling keeps its product with w in the same sign classes, and positive occupation scaling also preserves the signs and zeros of w.",
+      "definitions": "Equation (50) carries the common factor 2π/ℏ. The vector w in the freeze is the homogeneous form of the leading occupations.",
+      "dependencies": "Equation (50) supplies the physical prefactor, and Eq. (11) depends only on the zeros and signs of w and Aw.",
+      "hypotheses": "The matrix prefactor is strictly positive, and a witness relevant to the bound has at least four positive coordinates and zeros elsewhere.",
+      "nonvacuity": "Every witness for a point of V can be normalized by a strictly positive denominator and remains a witness for the same selected set.",
+      "quantifiers": "For each fixed matrix and witness, all indexwise zero and strict sign conditions are preserved under the stated positive rescalings.",
+      "scope_and_credit": "The prefactor and leading occupations come from the paper. The frozen formulation expresses the same strict selection conditions after positive rescaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m below four no subset can meet the threshold. For larger m the same condition includes all eligible supports, including all modes.",
+      "clause": "violating-set",
+      "conclusion": "The existence of at least four selected modes is the violation event for the proposed three-mode bound with M_B equal to two.",
+      "definitions": "The Lean predicate violating records exactly the triples satisfying those existential conditions within the full ambient product.",
+      "dependencies": "Membership uses the frozen normalized asymmetry, the strict Eq. (11) selection criterion, and Finset cardinality on Fin m.",
+      "hypotheses": "The same selected set must satisfy the componentwise Eq. (11) conditions and the natural-cardinality lower bound 4 ≤ s.card.",
+      "nonvacuity": "The fixed upstream result establishes a nonempty open region for d=3 and m=5 where the full five-element set is selected.",
+      "quantifiers": "For a fixed exponent and mode count, a triple must meet both positivity conditions and admit some selected set s and some witness w.",
+      "scope_and_credit": "Applying the paper’s 2M_B−1 expression to two baths gives three. Issue #25984 sets this open-parameter violation criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All natural mode counts are included, and degenerate energies are allowed. Sizes below four give an empty violating set by cardinality.",
+      "clause": "generic-bound",
+      "conclusion": "The target states the proposed empty-interior property. A single exponent and mode count with nonempty interior suffice to refute it.",
+      "definitions": "Genericity in this registration means that V_{d,m} has empty interior with respect to the topology on the entire real product X_m.",
+      "dependencies": "Mathlib’s interior and empty set are applied in the real product. The §V generic linear-independence discussion motivates the topology used in issue #25984.",
+      "hypotheses": "The two opposite power-law spectra, projector couplings and strict selection rule enter through the frozen violating definition.",
+      "nonvacuity": "The fixed cubic case of size five has nonempty interior and therefore distinguishes the universal conjecture from a vacuous assertion.",
+      "quantifiers": "The proposition is universal in the positive real exponent d and in the natural mode count m, with the exponent assumption preceding the mode count.",
+      "scope_and_credit": "The 2018 authors state the non-Ohmic expectation and report power-law checks. Issue #25984 specifies the generic two-bath proposition and TrureTuring supplies its formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a3ab23014d0527e31701b1e2b6475c9f5f5554cef9a4d46f30e4fca7ab5c6a0",
+  "repository": "lean4human/L4H-20261209-175404-1C1D-SchnellKetzmerickEckardtTwoBathBoseSelection",
+  "reviewer_operation": "site-review-g0qP6StZGdqdwpyN58k-WaMpNqzj16h5bQAdK1jKTbs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statement and assumptions were compared clause by clause with the fixed Target.lean and with arXiv:1802.04088v2. Equations (49)–(50) supply the two-bath projectors and matrix, Eq. (55) supplies the odd power-law family, and Eq. (11) supplies both strict selection branches. The clauses cover the ambient product topology, positive coupling coordinates, all exponent and mode-count quantifiers, the normalization and positive-scaling conventions, and the size-four violation threshold. The empty-interior assertion implements the generic two-bath reading preregistered in issue #25984. For a nonempty index set, normalization and positive total give a continuous parametrization of each raw positive coupling by its normalized projector weights and scale, preserving the relevant open-set interpretation. The 2018 expectation, the later precise formulation, and the cubic disproof have separate attribution.",
+  "source_digest": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973",
+  "target_id": "proposition"
+}

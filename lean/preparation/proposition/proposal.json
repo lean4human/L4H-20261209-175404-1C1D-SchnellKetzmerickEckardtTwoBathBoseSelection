@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a mode count $m\\in\\mathbb N$, write $I_m=\\{i\\in\\mathbb N\\mid i<m\\}$ and $X_m=(\\mathbb R^{I_m})^3$.",
+      "id": "ambient-parameters",
+      "lean_fragment": "def BoseSelectionTwoBath.violating (d : ℝ) (m : ℕ) :\n    Set ((Fin m → ℝ) × (Fin m → ℝ) × (Fin m → ℝ)) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take energies $\\varepsilon\\in\\mathbb R^{I_m}$ and coordinatewise positive coupling parameters $F,G\\in\\mathbb R^{I_m}$.",
+      "id": "positive-couplings",
+      "lean_fragment": "{p | (∀ i, 0 < p.2.1 i) ∧ (∀ i, 0 < p.2.2 i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_i=\\frac{F_i}{\\sum_{j\\in I_m}F_j},\\qquad g_i=\\frac{G_i}{\\sum_{j\\in I_m}G_j}.\n$$",
+      "id": "projector-weights",
+      "lean_fragment": "noncomputable def BoseSelectionTwoBath.normalize {m : ℕ} (F : Fin m → ℝ)\n    (i : Fin m) : ℝ :=\n  F i / ∑ j, F j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real exponent $d>0$, let $J_d(0)=0$ and $J_d(x)=x|x|^{d-1}$ for $x\\ne 0$.",
+      "id": "odd-power-law",
+      "lean_fragment": "noncomputable def BoseSelectionTwoBath.spow (d x : ℝ) : ℝ :=\n  if x = 0 then 0 else x * |x| ^ (d - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use opposite spectra $J_d$ and $-J_d$ for the two baths, so that the rate-asymmetry matrix is\n$$\nA_{ij}=J_d(\\varepsilon_j-\\varepsilon_i)(f_if_j-g_ig_j).\n$$",
+      "id": "opposite-bath-matrix",
+      "lean_fragment": "noncomputable def BoseSelectionTwoBath.asym (d : ℝ) {m : ℕ} (ε F G : Fin m → ℝ) :\n    Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => BoseSelectionTwoBath.spow d (ε j - ε i) *\n    (BoseSelectionTwoBath.normalize F i * BoseSelectionTwoBath.normalize F j -\n      BoseSelectionTwoBath.normalize G i * BoseSelectionTwoBath.normalize G j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq I_m$ is Bose-selected if there is a vector $w\\in\\mathbb R^{I_m}$ satisfying the following for every $i\\in I_m$.\n$$\n\\begin{aligned}\ni\\in S &\\implies w_i>0,\\quad (Aw)_i=0,\\\\\ni\\notin S &\\implies w_i=0,\\quad (Aw)_i<0.\n\\end{aligned}\n$$",
+      "id": "selection-criterion",
+      "lean_fragment": "def BoseSelectionTwoBath.IsSelected {m : ℕ} (a : Matrix (Fin m) (Fin m) ℝ)\n    (s : Finset (Fin m)) (w : Fin m → ℝ) : Prop :=\n  ∀ i, (i ∈ s → 0 < w i ∧ (a *ᵥ w) i = 0) ∧\n    (i ∉ s → w i = 0 ∧ (a *ᵥ w) i < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We set the common positive prefactor $2\\pi/\\hbar$ in Eq. (50) to one because positive scaling preserves the signs and zeros in Eq. (11). The selection conditions are homogeneous in $w$.",
+      "id": "scaling-and-occupation",
+      "lean_fragment": "  ∀ i, (i ∈ s → 0 < w i ∧ (a *ᵥ w) i = 0) ∧\n    (i ∉ s → w i = 0 ∧ (a *ᵥ w) i < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $V_{d,m}\\subseteq X_m$ consist of the triples $(\\varepsilon,F,G)$ with positive coupling coordinates for which a Bose-selected set $S$ with $|S|\\ge 4$ exists.",
+      "id": "violating-set",
+      "lean_fragment": "  {p | (∀ i, 0 < p.2.1 i) ∧ (∀ i, 0 < p.2.2 i) ∧\n    ∃ s w, BoseSelectionTwoBath.IsSelected\n      (BoseSelectionTwoBath.asym d p.1 p.2.1 p.2.2) s w ∧ 4 ≤ s.card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $V_{d,m}$ have empty interior in $X_m$ for every $d>0$ and every $m\\in\\mathbb N$?",
+      "id": "generic-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℝ, 0 < d → ∀ m : ℕ, interior (BoseSelectionTwoBath.violating d m) = ∅",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0507543f8a56d61f969b87c5727ecab159a5423",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a topological formulation of the two-bath case using all positive real exponents and all finite mode counts. TrureTuring gives a cubic case with an open region of five selected modes, which refutes that proposition.",
+      "credit": "Alexander Schnell, Roland Ketzmerick and André Eckardt give the Ohmic argument and state the non-Ohmic expectation in §V of arXiv:1802.04088v2. TrureTuring issue #25984 records the generic two-bath formulation and the fixed result declaration supplies the refutation.",
+      "motivation": "A bound by the number of baths would constrain how many modes acquire macroscopic occupation as the system size grows. The non-Ohmic extension tests how much of the Ohmic argument survives for odd power-law spectra.",
+      "statement": "For a mode count $m\\in\\mathbb N$, write $I_m=\\{i\\in\\mathbb N\\mid i<m\\}$ and $X_m=(\\mathbb R^{I_m})^3$. Take energies $\\varepsilon\\in\\mathbb R^{I_m}$ and coordinatewise positive coupling parameters $F,G\\in\\mathbb R^{I_m}$. Put\n$$\nf_i=\\frac{F_i}{\\sum_{j\\in I_m}F_j},\\qquad g_i=\\frac{G_i}{\\sum_{j\\in I_m}G_j}.\n$$\nFor a real exponent $d>0$, let $J_d(0)=0$ and $J_d(x)=x|x|^{d-1}$ for $x\\ne 0$. Use opposite spectra $J_d$ and $-J_d$ for the two baths, so that the rate-asymmetry matrix is\n$$\nA_{ij}=J_d(\\varepsilon_j-\\varepsilon_i)(f_if_j-g_ig_j).\n$$\nA set $S\\subseteq I_m$ is Bose-selected if there is a vector $w\\in\\mathbb R^{I_m}$ satisfying the following for every $i\\in I_m$.\n$$\n\\begin{aligned}\ni\\in S &\\implies w_i>0,\\quad (Aw)_i=0,\\\\\ni\\notin S &\\implies w_i=0,\\quad (Aw)_i<0.\n\\end{aligned}\n$$\nLet $V_{d,m}\\subseteq X_m$ consist of the triples $(\\varepsilon,F,G)$ with positive coupling coordinates for which a Bose-selected set $S$ with $|S|\\ge 4$ exists. Does $V_{d,m}$ have empty interior in $X_m$ for every $d>0$ and every $m\\in\\mathbb N$?",
+      "title": "Schnell–Ketzmerick–Eckardt’s generic three-mode Bose-selection bound for two power-law baths"
+    },
+    "zh": {
+      "contribution": "冻结命题把双浴情形表为所有正实指数和有限模式数的内部为空问题。TrureTuring 给出立方谱下五个模式全部选中的非空参数开集，从而否证这一全称命题。",
+      "credit": "Alexander Schnell、Roland Ketzmerick 与 André Eckardt 在 arXiv:1802.04088v2 第 V 节给出欧姆情形的论证并提出非欧姆推广预期。TrureTuring 的议题 #25984 固定双浴的拓扑表述，固定 result 声明给出否证。",
+      "motivation": "由热浴数控制选模数的上界会约束系统尺度增大时能够获得宏观占据的模式数。对奇幂律谱的推广考察欧姆情形的上界能否延伸到非欧姆双浴。",
+      "statement": "给定模式数 $m\\in\\mathbb N$，记 $I_m=\\{i\\in\\mathbb N\\mid i<m\\}$，$X_m=(\\mathbb R^{I_m})^3$。取能量向量 $\\varepsilon\\in\\mathbb R^{I_m}$ 和各坐标均严格为正的耦合参数 $F,G\\in\\mathbb R^{I_m}$，令\n$$\nf_i=\\frac{F_i}{\\sum_{j\\in I_m}F_j},\\qquad g_i=\\frac{G_i}{\\sum_{j\\in I_m}G_j}.\n$$\n对实数指数 $d>0$，令 $J_d(0)=0$，且当 $x\\ne 0$ 时令 $J_d(x)=x|x|^{d-1}$。两个热浴分别取互为相反数的谱函数 $J_d$ 与 $-J_d$，跃迁速率的不对称矩阵为\n$$\nA_{ij}=J_d(\\varepsilon_j-\\varepsilon_i)(f_if_j-g_ig_j).\n$$\n若存在向量 $w\\in\\mathbb R^{I_m}$ 对每个 $i\\in I_m$ 都满足下列条件，则称 $S\\subseteq I_m$ 为玻色选模集合。\n$$\n\\begin{aligned}\ni\\in S &\\implies w_i>0,\\quad (Aw)_i=0,\\\\\ni\\notin S &\\implies w_i=0,\\quad (Aw)_i<0.\n\\end{aligned}\n$$\n令 $V_{d,m}\\subseteq X_m$ 由所有耦合坐标为正且存在玻色选模集合 $S$ 满足 $|S|\\ge 4$ 的三元组 $(\\varepsilon,F,G)$ 组成。对每个 $d>0$ 和每个 $m\\in\\mathbb N$，$V_{d,m}$ 在 $X_m$ 中的内部是否都为空？",
+      "title": "Schnell–Ketzmerick–Eckardt 的双热浴玻色选模问题（幂律谱下通常至多选中三个模式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175404-1C1D-SchnellKetzmerickEckardtTwoBathBoseSelection",
+  "review_scope": {
+    "boundary_cases": "The empty index set has no eligible support and no weight coordinate to evaluate. For m below four the size condition is impossible. Coincident energies use the explicit zero branch of the odd spectrum.",
+    "correspondence": {
+      "conclusion": "For every such exponent and mode count the violating set defined by a selected support of size four or greater is asserted to have empty ambient interior.",
+      "correspondence": "Real vectors on Fin m implement the coordinate spaces, Finset models the selected support, and the Lean propositions preserve the positive-coupling, matrix-vector and cardinality conditions of the frozen text.",
+      "definitions": "Use the two rank-one projectors and opposite spectra of Eqs. (49)–(50), the odd power-law profile of Eq. (55), and the two strict occupation branches of Eq. (11).",
+      "hypotheses": "The parameter triple has unrestricted real energies and strictly positive coupling coordinates. The mode count is natural and the exponent is any positive real.",
+      "reviewer": "site-review-g0qP6StZGdqdwpyN58k-WaMpNqzj16h5bQAdK1jKTbs",
+      "scope": "The source expectation covers non-Ohmic extensions broadly. Issue #25984 singles out the topology-based two-bath power-law claim that the registered Lean proposition fixes.",
+      "source_statement": "Section V, p. 11, around Eq. (55), explicitly expects a non-Ohmic extension and reports power-law checks of M_S≤2M_B−1. The four-vector discussion just above supplies the paper’s genericity context."
+    },
+    "dependencies": "The target imports Mathlib for real powers, finite sums, matrix-vector multiplication and the ambient topology. Its statement follows Eqs. (49)–(50), (55) and (11), while the separate citation to TrureTuring supplies the refutation.",
+    "domains": "The ambient space is a product of three finite real function spaces, and the coupling constraints apply inside the violating set. For a positive mode count, each raw positive vector is parametrized by its positive total and a point of the strictly positive normalized simplex.",
+    "nonvacuity": "Positive raw couplings exist at every positive mode count. The fixed declaration records a nonempty open violating region for d=3 and m=5, with only the selected branch of the strict criterion needed on the full support.",
+    "preparer": "site-publication-b0507543f8a56d61f969b87c5727ecab159a5423",
+    "reviewer": "site-review-g0qP6StZGdqdwpyN58k-WaMpNqzj16h5bQAdK1jKTbs",
+    "source_sha256": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973",
+    "target_digest": "ea4eb4e8f0e75cce7132b6f408c5a1a5d6137fc5b63359199878406fc4993b35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Schnell",
+      "Roland Ketzmerick",
+      "André Eckardt"
+    ],
+    "locator": "§V, printed and PDF p. 11, the paragraph beginning “We expect that there is a generalization” and Eq. (55). The preceding genericity discussion concerns linear independence of the four vectors in Eq. (52). The target takes the generic two-bath reading for positive real exponents, using Eqs. (49)–(50) on p. 10 and Eq. (11) on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Schnell, Ketzmerick, and Eckardt give the Ohmic product-coupling argument and report numerical observations for power-law spectra. TrureTuring issue #25984 records the generic two-bath formulation. The fixed Lean declaration BoseSelectionCubicTwoBathRefutation.result refutes it using a nonempty open set of five-mode systems with five selected modes and cubic spectra.",
+    "revision": "b0507543f8a56d61f969b87c5727ecab159a5423",
+    "sha256": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973"
+  },
+  "source_digest": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973",
+  "sources": {
+    "README.md": {
+      "sha256": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix Set\n\n/-- The odd power-law spectrum with exponent d. -/\nnoncomputable def BoseSelectionTwoBath.spow (d x : ℝ) : ℝ :=\n  if x = 0 then 0 else x * |x| ^ (d - 1)\n\n/-- Coupling weights obtained by dividing each coordinate by the sum. -/\nnoncomputable def BoseSelectionTwoBath.normalize {m : ℕ} (F : Fin m → ℝ)\n    (i : Fin m) : ℝ :=\n  F i / ∑ j, F j\n\n/-- Rate asymmetry for two projectors with opposite spectra. -/\nnoncomputable def BoseSelectionTwoBath.asym (d : ℝ) {m : ℕ} (ε F G : Fin m → ℝ) :\n    Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => BoseSelectionTwoBath.spow d (ε j - ε i) *\n    (BoseSelectionTwoBath.normalize F i * BoseSelectionTwoBath.normalize F j -\n      BoseSelectionTwoBath.normalize G i * BoseSelectionTwoBath.normalize G j)\n\n/-- The occupation and rate sign conditions of Eq. (11). -/\ndef BoseSelectionTwoBath.IsSelected {m : ℕ} (a : Matrix (Fin m) (Fin m) ℝ)\n    (s : Finset (Fin m)) (w : Fin m → ℝ) : Prop :=\n  ∀ i, (i ∈ s → 0 < w i ∧ (a *ᵥ w) i = 0) ∧\n    (i ∉ s → w i = 0 ∧ (a *ᵥ w) i < 0)\n\n/-- Positive coupling parameters with at least four selected modes. -/\ndef BoseSelectionTwoBath.violating (d : ℝ) (m : ℕ) :\n    Set ((Fin m → ℝ) × (Fin m → ℝ) × (Fin m → ℝ)) :=\n  {p | (∀ i, 0 < p.2.1 i) ∧ (∀ i, 0 < p.2.2 i) ∧\n    ∃ s w, BoseSelectionTwoBath.IsSelected\n      (BoseSelectionTwoBath.asym d p.1 p.2.1 p.2.2) s w ∧ 4 ≤ s.card}\n\n/-- The generic three-mode bound for positive power-law exponents. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℝ, 0 < d → ∀ m : ℕ, interior (BoseSelectionTwoBath.violating d m) = ∅\n",
+    "state": "preparing",
+    "target_digest": "ea4eb4e8f0e75cce7132b6f408c5a1a5d6137fc5b63359199878406fc4993b35"
+  },
+  "target_id": "proposition"
+}
