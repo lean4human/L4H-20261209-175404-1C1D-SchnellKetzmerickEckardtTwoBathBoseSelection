@@ -24,6 +24,30 @@
           "value": "本题问在双热浴模型中，选中模式数超过三个的现象能否出现在一整个参数开集上。这样的开集意味着，能量与耦合权重发生小幅变化时，超过欧姆情形上界的现象仍可持续。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty index set has no eligible support and no weight coordinate to evaluate. For m below four the size condition is impossible. Coincident energies use the explicit zero branch of the odd spectrum.",
+        "correspondence": {
+          "conclusion": "For every such exponent and mode count the violating set defined by a selected support of size four or greater is asserted to have empty ambient interior.",
+          "correspondence": "Real vectors on Fin m implement the coordinate spaces, Finset models the selected support, and the Lean propositions preserve the positive-coupling, matrix-vector and cardinality conditions of the frozen text.",
+          "definitions": "Use the two rank-one projectors and opposite spectra of Eqs. (49)–(50), the odd power-law profile of Eq. (55), and the two strict occupation branches of Eq. (11).",
+          "hypotheses": "The parameter triple has unrestricted real energies and strictly positive coupling coordinates. The mode count is natural and the exponent is any positive real.",
+          "reviewer": "site-review-g0qP6StZGdqdwpyN58k-WaMpNqzj16h5bQAdK1jKTbs",
+          "scope": "The source expectation covers non-Ohmic extensions broadly. Issue #25984 singles out the topology-based two-bath power-law claim that the registered Lean proposition fixes.",
+          "source_statement": "Section V, p. 11, around Eq. (55), explicitly expects a non-Ohmic extension and reports power-law checks of M_S≤2M_B−1. The four-vector discussion just above supplies the paper’s genericity context."
+        },
+        "dependencies": "The target imports Mathlib for real powers, finite sums, matrix-vector multiplication and the ambient topology. Its statement follows Eqs. (49)–(50), (55) and (11), while the separate citation to TrureTuring supplies the refutation.",
+        "domains": "The ambient space is a product of three finite real function spaces, and the coupling constraints apply inside the violating set. For a positive mode count, each raw positive vector is parametrized by its positive total and a point of the strictly positive normalized simplex.",
+        "evidence": {
+          "audit_sha256": "42dc44d7e7d3377fd373c6065cae358b4e0f2b5a6c106d05c8aef6d835a5a0b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a3ab23014d0527e31701b1e2b6475c9f5f5554cef9a4d46f30e4fca7ab5c6a0"
+        },
+        "nonvacuity": "Positive raw couplings exist at every positive mode count. The fixed declaration records a nonempty open violating region for d=3 and m=5, with only the selected branch of the strict criterion needed on the full support.",
+        "preparer": "site-publication-b0507543f8a56d61f969b87c5727ecab159a5423",
+        "reviewer": "site-review-g0qP6StZGdqdwpyN58k-WaMpNqzj16h5bQAdK1jKTbs",
+        "source_sha256": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973",
+        "target_digest": "ea4eb4e8f0e75cce7132b6f408c5a1a5d6137fc5b63359199878406fc4993b35"
+      },
       "source": {
         "authors": [
           "Alexander Schnell",
@@ -36,7 +60,7 @@
         "revision": "b0507543f8a56d61f969b87c5727ecab159a5423",
         "sha256": "860eca9ae1c063c9a6124e5163fbb7936b56fd41dfbcf3843623e51f5539c973"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea4eb4e8f0e75cce7132b6f408c5a1a5d6137fc5b63359199878406fc4993b35"
     }
   }
